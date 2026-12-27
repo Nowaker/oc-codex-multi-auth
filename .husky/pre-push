@@ -1,0 +1,3 @@
+# On a machine with Vibeterm, its setup names the check for unsigned commits and landing holds here.
+guard=$(git config --get vibeterm.pushGuard || true)
+if [ -n "$guard" ]; then "$guard" "$@"; fi
