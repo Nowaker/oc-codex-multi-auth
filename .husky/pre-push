@@ -1,0 +1,4 @@
+#!/bin/sh
+# Vibeterm's check for unsigned commits and landing holds, where this clone names it (`vibeterm.pushGuard`).
+guard=$(git config vibeterm.pushGuard || true)
+if [ -n "$guard" ] && [ -x "$guard" ]; then "$guard" "$@"; fi
